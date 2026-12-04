@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /book/first-ai-agent/
+Disallow: /assets/first-agent/

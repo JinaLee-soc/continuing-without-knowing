@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ko" data-site-root="../../">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>디스커션에서 파인딩을 이론으로 번역하기 | 모르는 채로 나아가기</title>
+    <meta name="description" content="디스커션은 이 논문의 파인딩이 무엇을 의미하는지 설명하는 글이다.  우선 키 파인딩을 짧게 요약해서 정리한다. 기여를 명시한다. 파인딩을 이론적으로 해석한다. 필요한 경우 대안 설명을 정리한다. 한계와 바운더리 컨디션을 논의한다. 마지막에는 이 연구의 함의를 제시한다.">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f5f7f8">
+    <script
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="fe615cbc-87e4-4b5b-ba88-e6f5c3202c3d"
+      data-domains="archive.jinalee.org"
+    ></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=b5ad38aae529">
+  </head>
+  <body class="docs-body">
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <header class="docs-header">
+        <button class="sidebar-toggle" type="button" aria-label="목차 열기" aria-controls="docs-sidebar" aria-expanded="false">목차</button>
+      <a class="docs-brand" href="../../">모르는 채로 나아가기</a>
+        <button class="global-search" type="button" aria-label="전체 글 검색" data-search-open>
+          <span>제목과 본문 검색</span><kbd>⌘ K</kbd>
+        </button>
+      <div class="text-size" role="group" aria-label="본문 글자 크기">
+        <span>본문 글자 크기</span>
+        <button type="button" data-text-size="small" aria-label="글자 작게" aria-pressed="false">A−</button>
+        <button type="button" data-text-size="default" aria-label="기본 글자" aria-pressed="true">A</button>
+        <button type="button" data-text-size="large" aria-label="글자 크게" aria-pressed="false">A+</button>
+      </div>
+    </header>
+    <div class="docs-shell">
+<aside class="docs-sidebar" id="docs-sidebar" aria-label="글 목차">
+  <div class="sidebar-inner">
+    <a class="sidebar-home" href="../../">아카이브 안내</a>
+    <a class="sidebar-home" href="../../author/">저자와 아카이브</a>
+    <a class="sidebar-home" href="../../book/academic-survival-manual-2026-07-24/">정답 없는 학계에서 결정하는 법</a>
+    <a class="sidebar-home" href="../../book/first-ai-agent/">연구자의 첫 AI 에이전트</a>
+    <a class="sidebar-home" href="../../all/">모든 글 <span>555</span></a>
+      <section class="sidebar-section">
+        <h2><span>1부</span>대학원에서 연구자가 되기</h2>
+        <ol>
+            <li>
+              <a href="../../part-1/chapter-1/">
+                대학원을 선택한다는 것 <span>18</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../part-1/chapter-2/">
+                박사 유학과 낯선 생활 <span>16</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../part-1/chapter-3/">
+                지도교수, 동료, 그리고 관계 <span>27</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../part-1/chapter-4/">
+                연구자로 훈련받는 시간 <span>18</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../part-1/chapter-5/">
+                연구를 계속하는 마음 <span>41</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../part-1/chapter-6/">
+                학계에 남을지 떠날지 <span>13</span>
+              </a>
+            </li>
+        </ol>
+      </section>
+      <section class="sidebar-section">
+        <h2><span>2부</span>논문은 어떻게 만들어지는가</h2>
+        <ol>
+            <li>
+              <a href="../../part-2/chapter-1/">
+                질문과 아이디어를 붙잡는 법 <span>36</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../part-2/chapter-2/" class="active" aria-current="page">
+                읽기와 쓰기의 실제 <span>36</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../part-2/chapter-3/">
+                데이터와 프로젝트를 굴리는 일 <span>49</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../part-2/chapter-4/">
+                리젝션, 리비전, 출판 <span>35</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../part-2/chapter-5/">
+                하나의 연구 프로그램을 만든다는 것 <span>11</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../part-2/chapter-6/">
+                다른 연구에서 배운 것 <span>56</span>
+              </a>
+            </li>
+        </ol>
+      </section>
+      <section class="sidebar-section">
+        <h2><span>3부</span>잡마켓을 통과하는 법</h2>
+        <ol>
+            <li>
+              <a href="../../part-3/chapter-1/">
+                시장에 나갈 준비 <span>46</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../part-3/chapter-2/">
+                지원서와 인터뷰 <span>20</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../part-3/chapter-3/">
+                오퍼, 선택, 협상 <span>2</span>
+              </a>
+            </li>
+        </ol>
+      </section>
+      <section class="sidebar-section">
+        <h2><span>4부</span>조교수로 살아남기</h2>
+        <ol>
+            <li>
+              <a href="../../part-4/chapter-1/">
+                조교수의 첫 몇 해 <span>35</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../part-4/chapter-2/">
+                네트워킹과 평판 <span>21</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../part-4/chapter-3/">
+                테뉴어와 불확실성 <span>11</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../part-4/chapter-4/">
+                커리어를 다시 생각하기 <span>1</span>
+              </a>
+            </li>
+        </ol>
+      </section>
+      <section class="sidebar-section">
+        <h2><span>5부</span>일과 사회를 바라보는 방식</h2>
+        <ol>
+            <li>
+              <a href="../../part-5/chapter-1/">
+                성실함과 워라밸 <span>7</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../part-5/chapter-2/">
+                젠더와 불평등 <span>11</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../part-5/chapter-3/">
+                영어, 이주, 낯선 규칙 <span>3</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../part-5/chapter-4/">
+                관계와 감정의 사회학 <span>26</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../part-5/chapter-5/">
+                책과 문화에서 건져 올린 생각 <span>12</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../part-5/chapter-6/">
+                아직 결론 나지 않은 것들 <span>4</span>
+              </a>
+            </li>
+        </ol>
+      </section>
+    <p class="sidebar-license">© 2026 이진아 (Jina Lee).<br>All rights reserved.</p>
+  </div>
+</aside>      <main class="docs-main" id="main">
+<article class="docs-document">
+  <header class="post-header">
+    <p class="breadcrumb"><a href="../../part-2/chapter-2/">2.2 읽기와 쓰기의 실제</a></p>
+    <h1>디스커션에서 파인딩을 이론으로 번역하기</h1>
+    <p class="meta"><time datetime="2026-06-13">2026. 6. 13.</time><span>아카데믹 라이팅</span></p>
+  </header>
+  <div class="post-body">디스커션은 이 논문의 파인딩이 무엇을 의미하는지 설명하는 글이다.
+
+우선 키 파인딩을 짧게 요약해서 정리한다. 기여를 명시한다. 파인딩을 이론적으로 해석한다. 필요한 경우 대안 설명을 정리한다. 한계와 바운더리 컨디션을 논의한다. 마지막에는 이 연구의 함의를 제시한다.
+
+첫 문장에서는 논문이 무엇을 했고, 무엇을 발견했는지 바로 말해주자. 독자는 이미 파인딩을 알고 있으니, 결과를 이론으로 번역하는 것에 초점을 맞춘다. 변수 간의 관계가 어떤 사회적 과정, 평가 원리, 제도적 메커니즘을 드러내는지 설명하는 것이 중요하다.
+
+좋은 디스커션은 젠더, 지위, 평가, 지식, 조직, 불확실성 같은 주요 이론적 개념을 가져와서 내 파인딩이 어떤 기존 설명을 지지하고, 어떤 설명을 수정하며, 어떤 설명으로는 부족한지 보여준다.
+
+기여는 명시적으로 쓰자. “이 논문은 세 가지 기여를 한다”처럼 직접 말하는 방식도 좋다. 어떤 문헌에 무엇을 더하는지, 어떤 개념을 다시 보게 하는지, 어떤 경험적 사실을 새롭게 발견했는지 밝히면 된다.
+
+대안 설명은 필요한 만큼 다룬다. 이미 로버스트니스 체크 섹션에서 보고했다면 디스커션에서 다시 길게 반복하지 않는다. 가장 설득력있는 대안 설명이 무엇인지 말하고, 왜 이 결과에 맞지 않는지 정리한다.
+
+리미테이션 섹션을 반성문처럼 쓰지 말자. 그보다는 내 파인딩이 어디에서 더 강할지, 어디에서 약할지, 어떤 자료가 추가되면 무엇을 더 볼 수 있을지 말하면 좋다. 내 연구의 약점을 통제된 방식으로 인정하고, 후속 연구를 위한 질문을 제기한다.
+
+마지막 문단에서는 논문이 무엇을 다시 생각하게 하는지 함의를 논의하며 닫으면 좋다.</div>
+  <section class="post-engagement" data-post-engagement aria-label="공유">
+    <div class="post-engagement-actions">
+      <button type="button" class="post-action" data-share-post>공유하기</button>
+    </div>
+    <p class="post-action-status" data-post-action-status aria-live="polite"></p>
+  </section>
+  <nav class="post-nav" aria-label="이전 및 다음 글">
+<a href="../../posts/1664/"><span class="nav-label">이전 글</span><span class="nav-title">인트로는 왜 이 논문이 필요한지 설득하는 글</span></a><a class="next" href="../../posts/1710/"><span class="nav-label">다음 글</span><span class="nav-title">불확실한 연구 속에서 시험 공부가 위안이 되는 이유</span></a>  </nav>
+</article>
+      </main>
+<aside class="docs-toc" aria-label="현재 문서">
+  <p>현재 문서</p>
+  <a class="active" href="#main">디스커션에서 파인딩을 이론으로 번역하기</a>
+  <div class="toc-meta"><span>장</span><strong>읽기와 쓰기의 실제</strong><span>날짜</span><time datetime="2026-06-13">2026. 6. 13.</time></div>
+</aside>
+    </div>
+<dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+  <h2 id="search-dialog-title" class="visually-hidden">전체 글 검색</h2>
+  <div class="dialog-search">
+    <input id="dialog-search-input" type="search" autocomplete="off" placeholder="검색어를 입력하세요">
+    <button class="dialog-close" type="button">닫기 Esc</button>
+  </div>
+  <p class="dialog-status" id="dialog-status" aria-live="polite"></p>
+  <div class="dialog-results" id="dialog-results"></div>
+</dialog>    <script src="../../assets/site-config.js?v=b5ad38aae529"></script>
+    <script src="../../assets/search-index.js?v=b5ad38aae529"></script>
+    <script src="../../assets/site.js?v=b5ad38aae529"></script>
+  </body>
+</html>
