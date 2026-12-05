@@ -53,3 +53,9 @@
 .agent-verification {padding:28px 0;color:var(--muted,#64748b);font-size:14px;line-height:1.8}
 .agent-verification button {margin-top:12px;padding:8px 14px;border:1px solid var(--line,#e2e8f0);border-radius:5px;background:#fff;color:inherit;font:inherit;cursor:pointer}
 .agent-verification[hidden] {display:none}
+
+.agent-prompt-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:.4rem; }
+.agent-prompt-copy { font:inherit; font-size:.8rem; padding:.3rem .65rem; border:1px solid #bcc8cd; border-radius:3px; background:#f5f7f8; color:#40566a; cursor:pointer; }
+.agent-prompt-copy:hover { background:#e8eef1; }
+.agent-prompt-copy:focus-visible { outline:2px solid #40566a; outline-offset:3px; }
+.agent-prompt-status { font-size:.8rem; color:#526575; }
