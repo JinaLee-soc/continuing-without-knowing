@@ -1,0 +1,57 @@
+/* Shared chapter totals; a reload within 30 minutes does not add another view. */
+(() => {
+  'use strict';
+  // Keep historical counter identities when displayed chapter numbers change.
+  const counterKeys = Object.freeze({
+    'chapter-8': 'openalex-search',
+    'chapter-9': 'chapter-8',
+    'chapter-10': 'submission-preflight',
+    'chapter-11': 'chapter-9',
+    'chapter-12': 'chapter-10',
+  });
+  const counterKey = slug => counterKeys[slug] || slug;
+  const chapterSlug = document.querySelector('[data-reading-chapter]')?.dataset.readingChapter;
+  const chapter = chapterSlug ? counterKey(chapterSlug) : undefined;
+  const counters = [...document.querySelectorAll('[data-chapter-views]')];
+  const config = window.ARCHIVE_CONFIG || {};
+  if (!config.supabaseUrl || !config.supabaseAnonKey || !counters.length) return;
+  const call = async (name, payload) => {
+    const response = await fetch(`${config.supabaseUrl}/rest/v1/rpc/${name}`, {
+      method:'POST', headers:{'Content-Type':'application/json', apikey:config.supabaseAnonKey, Authorization:`Bearer ${config.supabaseAnonKey}`},
+      body:JSON.stringify(payload),
+    });
+    if (!response.ok) throw new Error('Chapter counter unavailable');
+    return response.json();
+  };
+  const display = (totals) => counters.forEach(node => {
+    const count = totals?.[counterKey(node.dataset.chapterViews)];
+    if (typeof count !== 'number' || !Number.isSafeInteger(count) || count < 0) return;
+    node.textContent = `조회 ${count.toLocaleString('ko-KR')}`;
+    node.title = '누적 조회수 · 같은 브라우저의 30분 내 재방문은 중복 집계하지 않습니다.';
+  });
+  const update = async (register = false) => {
+    // Preview visits must not change public totals.
+    if (register && chapter && location.hostname === 'archive.jinalee.org') {
+      const key = `first-agent-view:${chapter}`;
+      let token;
+      try {
+        const stored = JSON.parse(localStorage.getItem(key) || 'null');
+        if (stored && stored.expires > Date.now() && typeof stored.token === 'string') token = stored.token;
+        else {
+          token = crypto.randomUUID();
+          localStorage.setItem(key, JSON.stringify({ token, expires:Date.now() + 30 * 60 * 1000 }));
+        }
+      } catch {
+        token = crypto.randomUUID();
+      }
+      // Server deduplicates this random token atomically, including reloads.
+      try { await call('register_agent_chapter_view', {target_chapter:chapter, visit_token:token}); }
+      catch { /* Reading remains available; the totals request can still succeed. */ }
+    }
+    try { display(await call('get_agent_chapter_views', {})); }
+    catch { counters.forEach(node => { node.textContent = '조회 —'; node.title = '조회수를 불러오지 못했습니다.'; }); }
+  };
+  document.addEventListener('agent-content-ready', () => { void update(true); }, {once:true});
+  if (document.visibilityState === 'visible') void update();
+  else document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') void update(); }, {once:true});
+})();

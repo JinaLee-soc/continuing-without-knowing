@@ -1,0 +1,61 @@
+.agent-hero { display:grid; grid-template-columns:minmax(0,1fr) 180px; gap:40px; align-items:start; }
+.agent-subtitle { margin:20px 0 12px; font-size:20px; line-height:1.6; color:var(--color-text-secondary); }
+.agent-start { display:inline-block; padding:12px 20px; background:var(--color-navy); color:#fff; border-radius:2px; font-size:14px; font-weight:600; text-decoration:none; }
+.agent-start:hover { color:#fff; background:var(--color-accent-hover); }
+.agent-cover { display:block; width:180px; max-width:100%; height:auto; border:1px solid var(--color-border); }
+.agent-release-note { margin:32px 0; padding-left:14px; border-left:2px solid var(--color-border); font-size:14px; line-height:1.8; color:var(--color-text-muted); }
+.agent-contents { margin-top:48px; }
+.agent-contents h2 { font-size:24px; }
+.agent-contents h3 { margin:32px 0 10px; font-size:16px; }
+.agent-chapter-link { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:15px 0; border-bottom:1px solid var(--color-border-light); font-size:16px; line-height:1.7; text-decoration:none; }
+.agent-chapter-link>span:first-child { min-width:0; }
+.chapter-views, .agent-pending small { white-space:nowrap; font-size:12px; font-weight:400; color:var(--color-text-muted); font-variant-numeric:tabular-nums; }
+.agent-pending { color:var(--color-text-muted); }
+.agent-chapters a, .agent-chapters .agent-pending { display:block; }
+.agent-chapters .chapter-views, .agent-chapters .agent-pending small { display:block; font-size:11px; margin-top:2px; }
+.agent-chapters .agent-pending { padding:7px 10px; font-size:12px; line-height:1.7; }
+.agent-prose { max-width:760px; font-size:calc(18px * var(--reading-scale)); line-height:1.9; letter-spacing:-.012em; word-break:keep-all; overflow-wrap:anywhere; }
+.agent-prose p { margin:0 0 1.6em; }
+.agent-prose h2 { margin:2.2em 0 .9em; font-size:1.3em; line-height:1.5; scroll-margin-top:90px; }
+.agent-prose h3 { margin:2em 0 .9em; font-size:1.1em; line-height:1.5; scroll-margin-top:90px; }
+.agent-prose ul, .agent-prose ol { padding-left:1.5em; margin:0 0 1.6em; }
+.agent-prose li { margin-bottom:.5em; }
+.agent-prose pre { padding:20px; background:var(--color-bg); border:1px solid var(--color-border); font-size:.8em; line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; }
+.agent-prose code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.88em; }
+.agent-prose pre code { font-size:inherit; }
+.agent-prose blockquote { margin:1.6em 0; border-left:3px solid var(--color-border); padding:0 0 0 20px; color:var(--color-text-secondary); }
+.agent-prose img { display:block; width:100%; height:auto; margin:2em 0; }
+.agent-prose figure { margin:2em 0; }
+.agent-prose figcaption { font-size:.8em; color:var(--color-text-muted); }
+.agent-table { overflow-x:auto; margin:1.8em 0; }
+.agent-prose table { width:100%; border-collapse:collapse; font-size:.85em; line-height:1.7; }
+.agent-prose th, .agent-prose td { padding:10px 12px; border:1px solid var(--color-border); text-align:left; min-width:100px; }
+.agent-prose th { background:var(--color-bg); }
+.agent-footer { margin-top:36px; padding-top:24px; border-top:1px solid var(--color-border); font-size:11px; color:var(--color-text-muted); }
+.agent-book .post-header { margin-bottom:40px; }
+@media (max-width:1100px) { .agent-hero { grid-template-columns:1fr; } .agent-cover { width:180px; } }
+@media (max-width:779px) { .agent-prose { font-size:calc(17px * var(--reading-scale)); } .agent-chapter-link { font-size:15px; } }
+.agent-book .docs-lead { margin-bottom:22px; }
+.docs-toc [data-agent-sections] a { display:block; margin:10px 0; line-height:1.7; }
+
+/* Discourage ordinary copying without replacing accessible text with pixels. */
+.agent-book { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+.agent-book img { -webkit-user-drag:none; user-select:none; -webkit-touch-callout:none; }
+.agent-use-notice { margin:12px 0 0; color:var(--color-text-muted); font-size:12px; line-height:1.7; }
+.agent-reader-notice { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); z-index:100; width:max-content; max-width:calc(100% - 32px); padding:12px 18px; background:var(--color-navy); color:#fff; font-size:13px; line-height:1.7; }
+.agent-reader-notice[hidden] { display:none; }
+@media print {
+  /* Also covers browser-menu printing, Save as PDF, and JavaScript-disabled printing. */
+  html, body { margin:0!important; padding:0!important; height:auto!important; min-height:0!important; background:#fff!important; }
+  body > * { display:none!important; }
+  body::before { display:block!important; content:"연구자의 첫 AI 에이전트는 웹 열람용입니다. 인쇄 및 PDF 저장을 제공하지 않습니다. archive.jinalee.org/book/first-ai-agent/"; margin:2cm; color:#000; font:14pt/1.8 sans-serif; }
+}
+.agent-verification {padding:28px 0;color:var(--muted,#64748b);font-size:14px;line-height:1.8}
+.agent-verification button {margin-top:12px;padding:8px 14px;border:1px solid var(--line,#e2e8f0);border-radius:5px;background:#fff;color:inherit;font:inherit;cursor:pointer}
+.agent-verification[hidden] {display:none}
+
+.agent-prompt-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:.4rem; }
+.agent-prompt-copy { font:inherit; font-size:.8rem; padding:.3rem .65rem; border:1px solid #bcc8cd; border-radius:3px; background:#f5f7f8; color:#40566a; cursor:pointer; }
+.agent-prompt-copy:hover { background:#e8eef1; }
+.agent-prompt-copy:focus-visible { outline:2px solid #40566a; outline-offset:3px; }
+.agent-prompt-status { font-size:.8rem; color:#526575; }
