@@ -9,7 +9,7 @@
   const config = window.ARCHIVE_CONFIG || {};
   if (!chapter || !content || !gate || !status || !retry) return;
   const SESSION_KEY = 'first-agent-reader-session';
-  const SESSION_TTL_MS = 19 * 60 * 1000;
+  const SESSION_TTL_MS = 59 * 60 * 1000;
   let widget;
   let loading = false;
   let complete = false;
