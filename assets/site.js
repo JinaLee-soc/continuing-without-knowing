@@ -66,13 +66,47 @@
   const searchInput = document.querySelector("#dialog-search-input");
   const resultList = document.querySelector("#dialog-results");
   const resultStatus = document.querySelector("#dialog-status");
-  const searchIndex = Array.isArray(window.SEARCH_INDEX) ? window.SEARCH_INDEX : [];
+  let searchIndex = Array.isArray(window.SEARCH_INDEX) ? window.SEARCH_INDEX : null;
+  let searchIndexPromise = null;
+  const searchIndexSrc = document.documentElement.dataset.searchIndexSrc || "";
   const siteRoot = document.documentElement.dataset.siteRoot || "./";
   let returnFocus = null;
+
+  const ensureSearchIndex = () => {
+    if (Array.isArray(searchIndex)) return Promise.resolve(searchIndex);
+    if (Array.isArray(window.SEARCH_INDEX)) {
+      searchIndex = window.SEARCH_INDEX;
+      return Promise.resolve(searchIndex);
+    }
+    if (searchIndexPromise) return searchIndexPromise;
+    if (!searchIndexSrc) {
+      searchIndex = [];
+      return Promise.resolve(searchIndex);
+    }
+    searchIndexPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = searchIndexSrc;
+      script.async = true;
+      script.onload = () => {
+        searchIndex = Array.isArray(window.SEARCH_INDEX) ? window.SEARCH_INDEX : [];
+        resolve(searchIndex);
+      };
+      script.onerror = () => {
+        searchIndexPromise = null;
+        reject(new Error("search index load failed"));
+      };
+      document.head.append(script);
+    });
+    return searchIndexPromise;
+  };
 
   const normalize = (value) => value.toLocaleLowerCase("ko-KR").replaceAll(/\s+/g, " ").trim();
   const renderResults = (query) => {
     if (!resultList || !resultStatus) return;
+    if (!Array.isArray(searchIndex)) {
+      resultStatus.textContent = "검색 인덱스를 불러오는 중입니다...";
+      return;
+    }
     const normalized = normalize(query);
     const matches = searchIndex.filter((item) => {
       if (!normalized) return true;
@@ -99,8 +133,22 @@
     returnFocus = trigger;
     dialog.showModal();
     searchInput.value = "";
-    renderResults("");
     searchInput.focus();
+    if (Array.isArray(searchIndex)) {
+      renderResults("");
+      return;
+    }
+    if (resultList) resultList.replaceChildren();
+    if (resultStatus) resultStatus.textContent = "검색 인덱스를 불러오는 중입니다...";
+    ensureSearchIndex()
+      .then(() => {
+        if (dialog.open) renderResults(searchInput.value);
+      })
+      .catch(() => {
+        if (dialog.open && resultStatus) {
+          resultStatus.textContent = "검색 인덱스를 불러오지 못했습니다. 다시 시도해 주세요.";
+        }
+      });
   };
 
   document.querySelectorAll("[data-search-open]").forEach((trigger) => {
