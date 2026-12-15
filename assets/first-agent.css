@@ -59,7 +59,7 @@
 .agent-prompt-copy:hover { background:#e8eef1; }
 .agent-prompt-copy:focus-visible { outline:2px solid #40566a; outline-offset:3px; }
 .agent-prompt-status { font-size:.8rem; color:#526575; }
-.agent-entry-guide { margin:36px 0 0; padding:20px 24px; background:var(--color-bg); border:1px solid var(--color-border); border-left:3px solid var(--color-navy); }
+.agent-entry-guide { margin:36px 0 0; padding:20px 0; border-top:1px solid var(--color-border); border-bottom:1px solid var(--color-border); }
 .agent-entry-guide h2 { margin:0 0 12px; font-size:17px; line-height:1.5; }
 .agent-entry-guide ul { margin:0; padding-left:1.25em; font-size:15px; line-height:1.8; }
 .agent-entry-guide li { margin-bottom:6px; }
