@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-site-root="../../../" data-search-index-src="../../../assets/search-index.js?v=3258fe08660a">
+<html lang="ko" data-site-root="../../../" data-search-index-src="../../../assets/search-index.js?v=76c0a02f8cd1">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,15 +13,40 @@
       data-website-id="fe615cbc-87e4-4b5b-ba88-e6f5c3202c3d"
       data-domains="archive.jinalee.org"
     ></script>
-    <link rel="stylesheet" href="../../../assets/site.css?v=3258fe08660a">
-    <script src="../../../assets/site-config.js?v=3258fe08660a" defer></script>
+    <link rel="stylesheet" href="../../../assets/site.css?v=76c0a02f8cd1">
+    <script src="../../../assets/site-config.js?v=76c0a02f8cd1" defer></script>
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, max-image-preview:none">
     <link rel="preconnect" href="https://challenges.cloudflare.com" crossorigin>
-<link rel="preconnect" href="https://sydtaernfknqcikkwvbc.supabase.co" crossorigin>    <link rel="stylesheet" href="../../../assets/first-agent.css?v=3258fe08660a">
-    <script src="../../../assets/first-agent-protection.js?v=3258fe08660a" defer></script>
-    <script src="../../../assets/first-agent-prompts.js?v=3258fe08660a" defer></script>
-    <script src="../../../assets/first-agent-views-v5.js?v=3258fe08660a" defer></script>
-<script src="../../../assets/first-agent-reader-fddf0ae3f883.js?v=3258fe08660a" defer></script>  </head>
+<link rel="preconnect" href="https://sydtaernfknqcikkwvbc.supabase.co" crossorigin>    <script>
+      (() => {
+        try {
+          const s = JSON.parse(sessionStorage.getItem('first-agent-reader-session') || 'null');
+          const token = s && typeof s.token === 'string' && s.expires > Date.now() ? s.token : '';
+          if (token) {
+            window.__agentBootstrap = {
+              chapter: "chapter-14",
+              promise: fetch("https://sydtaernfknqcikkwvbc.supabase.co/functions/v1/read-agent-chapter-fddf0ae3f883", {
+                method: 'POST',
+                headers: {'Content-Type': 'text/plain;charset=UTF-8'},
+                body: JSON.stringify({chapter: "chapter-14", sessionToken: token}),
+                cache: 'no-store',
+              }),
+            };
+            return;
+          }
+          const t = document.createElement('script');
+          t.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+          t.async = true;
+          document.head.append(t);
+        } catch {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../../../assets/first-agent.css?v=76c0a02f8cd1">
+    <script src="../../../assets/first-agent-protection.js?v=76c0a02f8cd1" defer></script>
+    <script src="../../../assets/first-agent-prompts.js?v=76c0a02f8cd1" defer></script>
+    <script src="../../../assets/first-agent-views-v5.js?v=76c0a02f8cd1" defer></script>
+    <script src="../../../assets/first-agent-reader-fddf0ae3f883.js?v=76c0a02f8cd1" defer></script>
+  </head>
   <body class="docs-body">
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
     <header class="docs-header">
@@ -97,6 +122,7 @@
     <a href="../../../book/first-ai-agent/chapter-13/"><span class="nav-label">이전 장</span><span class="nav-title">13장 · 로컬 LLM 활용</span></a>
     <a class="next" href="../../../book/first-ai-agent/closing/"><span class="nav-label">다음 장</span><span class="nav-title">맺으며</span></a>
   </nav>
+  <script type="application/json" data-agent-chapters>[{"slug":"introduction","title":"\ub4e4\uc5b4\uac00\uba70","part":"\uc2dc\uc791\ud558\ub294 \uae00"},{"slug":"chapter-0","title":"0\uc7a5 \u00b7 \uc2dc\uc791\ud558\uae30 \uc804\uc5d0","part":"1\ubd80 \u00b7 \uc2dc\uc791\ud558\uae30"},{"slug":"chapter-1","title":"1\uc7a5 \u00b7 \ubb34\uc5c7\uc774 \uac00\ub2a5\ud55c\uac00","part":"1\ubd80 \u00b7 \uc2dc\uc791\ud558\uae30"},{"slug":"chapter-2","title":"2\uc7a5 \u00b7 \uc5d0\uc774\uc804\ud2b8\ub294 \ucc57\uacfc \ubb34\uc5c7\uc774 \ub2e4\ub978\uac00","part":"1\ubd80 \u00b7 \uc2dc\uc791\ud558\uae30"},{"slug":"chapter-3","title":"3\uc7a5 \u00b7 \ubb34\uc5c7\uc744 \ub9e1\uae38\uae4c","part":"1\ubd80 \u00b7 \uc2dc\uc791\ud558\uae30"},{"slug":"chapter-4","title":"4\uc7a5 \u00b7 \uccab \uc5d0\uc774\uc804\ud2b8 \ub9cc\ub4e4\uae30","part":"1\ubd80 \u00b7 \uc2dc\uc791\ud558\uae30"},{"slug":"chapter-5","title":"5\uc7a5 \u00b7 \ucf54\ub4dc\uc778\uac00, LLM\uc778\uac00, \ub098\uc778\uac00","part":"2\ubd80 \u00b7 \uc124\uacc4\uc758 \uc6d0\uce59"},{"slug":"chapter-6","title":"6\uc7a5 \u00b7 \uc6d0\ubcf8\uc740 \ud558\ub098","part":"2\ubd80 \u00b7 \uc124\uacc4\uc758 \uc6d0\uce59"},{"slug":"chapter-7","title":"7\uc7a5 \u00b7 \uc791\uac8c \uc2dc\ud5d8\ud558\uace0 \ud0a4\uc6b0\uae30","part":"2\ubd80 \u00b7 \uc124\uacc4\uc758 \uc6d0\uce59"},{"slug":"chapter-8","title":"8\uc7a5 \u00b7 \ubc31\uc5c5\uacfc \ubc84\uc804 \ucee8\ud2b8\ub864","part":"2\ubd80 \u00b7 \uc124\uacc4\uc758 \uc6d0\uce59"},{"slug":"chapter-9","title":"9\uc7a5 \u00b7 \ubb38\ud5cc \uc11c\uc7ac \ub9cc\ub4e4\uae30","part":"3\ubd80 \u00b7 \uc5f0\uad6c \uc2dc\uc2a4\ud15c\uc73c\ub85c \ud0a4\uc6b0\uae30"},{"slug":"chapter-10","title":"10\uc7a5 \u00b7 \uc77d\uc744 \ub17c\ubb38\uc744 \ub354 \ucc3e\uae30","part":"3\ubd80 \u00b7 \uc5f0\uad6c \uc2dc\uc2a4\ud15c\uc73c\ub85c \ud0a4\uc6b0\uae30"},{"slug":"chapter-11","title":"11\uc7a5 \u00b7 \uc5f0\uad6c\uc758 \uc9c4\ud589 \uae30\ub85d\uacfc \ub9ac\uc11c\uce58 \ub370\uc2a4\ud06c","part":"3\ubd80 \u00b7 \uc5f0\uad6c \uc2dc\uc2a4\ud15c\uc73c\ub85c \ud0a4\uc6b0\uae30"},{"slug":"chapter-12","title":"12\uc7a5 \u00b7 \uc6d0\uace0 \ud22c\uace0 \uc804 \uc810\uac80","part":"3\ubd80 \u00b7 \uc5f0\uad6c \uc2dc\uc2a4\ud15c\uc73c\ub85c \ud0a4\uc6b0\uae30"},{"slug":"chapter-13","title":"13\uc7a5 \u00b7 \ub85c\uceec LLM \ud65c\uc6a9","part":"3\ubd80 \u00b7 \uc5f0\uad6c \uc2dc\uc2a4\ud15c\uc73c\ub85c \ud0a4\uc6b0\uae30"},{"slug":"chapter-14","title":"14\uc7a5 \u00b7 \uc720\uc9c0\ubcf4\uc218\uc640 \ube44\uc6a9","part":"3\ubd80 \u00b7 \uc5f0\uad6c \uc2dc\uc2a4\ud15c\uc73c\ub85c \ud0a4\uc6b0\uae30"},{"slug":"closing","title":"\ub9fa\uc73c\uba70","part":"\ub2eb\ub294 \uae00"},{"slug":"appendix-a","title":"\ubd80\ub85d A \u00b7 \uc2dc\uc791 \uccb4\ud06c\ub9ac\uc2a4\ud2b8","part":"\ubd80\ub85d"},{"slug":"appendix-b","title":"\ubd80\ub85d B \u00b7 \uc6cc\ud06c\uc2dc\ud2b8 \ubaa8\uc74c","part":"\ubd80\ub85d"},{"slug":"appendix-c","title":"\ubd80\ub85d C \u00b7 \uc608\uc2dc \ud30c\uc77c","part":"\ubd80\ub85d"},{"slug":"appendix-d","title":"\ubd80\ub85d D \u00b7 \ud504\ub86c\ud504\ud2b8 \ubaa8\uc74c","part":"\ubd80\ub85d"},{"slug":"appendix-e","title":"\ubd80\ub85d E \u00b7 \uc6a9\uc5b4\uc9d1","part":"\ubd80\ub85d"},{"slug":"appendix-f","title":"\ubd80\ub85d F \u00b7 \ub3c4\uad6c\ubcc4 \ud30c\uc77c \uc774\ub984\uacfc \uc704\uce58","part":"\ubd80\ub85d"},{"slug":"references","title":"\ucc38\uace0\ubb38\ud5cc","part":"\ubd80\ub85d"}]</script>
   <footer class="agent-footer">© 2026 이진아 (Jina Lee). All rights reserved. · 웹 열람용</footer>
 </article>
 <div class="agent-reader-notice" data-reader-notice role="status" aria-live="polite" hidden></div>
@@ -115,6 +141,6 @@
   </div>
   <p class="dialog-status" id="dialog-status" aria-live="polite"></p>
   <div class="dialog-results" id="dialog-results"></div>
-</dialog>    <script src="../../../assets/site.js?v=3258fe08660a" defer></script>
+</dialog>    <script src="../../../assets/site.js?v=76c0a02f8cd1" defer></script>
   </body>
 </html>
